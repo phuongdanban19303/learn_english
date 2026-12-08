@@ -7,6 +7,7 @@ import { AudioTrackCard } from './AudioTrackCard';
 import { AiTutorModal } from './AiTutorModal';
 import { Unit7WorkbookView } from './Unit7WorkbookView';
 import { InteractiveExerciseBlock, GrammarTheoryPanel } from './InteractiveExerciseBlock';
+import { VocabIllustration2D } from './VocabIllustration2D';
 import {
   Compass, HeartPulse, Stethoscope, PenTool, Award, BookOpen,
   Volume2, Sparkles, Send
@@ -373,6 +374,7 @@ export function Unit7Hub({ onScoreUpdate }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
               {unit7Data.vocabulary.map((v) => (
                 <div key={v.id} style={{ background: '#2f3a46', border: '1px solid #425060', borderRadius: '12px', padding: '14px' }}>
+                  <VocabIllustration2D vocabId={v.id} label={v.word} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
                     <div>
                       <div style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '1.02rem' }}>{v.word}</div>

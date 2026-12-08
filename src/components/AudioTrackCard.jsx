@@ -3,23 +3,27 @@ import {
   Play,
   Pause,
   Square,
-  SkipBack,
-  SkipForward,
   RotateCcw,
   Volume2,
   Headphones,
   Video,
   FileText,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Rewind,
+  FastForward
 } from 'lucide-react';
 import { speechService } from '../services/speechService';
 import { sfx } from '../services/soundEffects';
+import { formatAudioTime, clampSeekTime } from '../utils/audioTime';
+
+const SEEK_STEP_SECONDS = 5;
+const PLAYBACK_RATES = [0.8, 1.0, 1.2];
 
 export function AudioTrackCard({
   track,
-  trackCode = 'AUDIO 06.01',
-  bookRef = "Student's Book p. 58",
+  trackCode = 'AUDIO 07.01',
+  bookRef = "Student's Book",
   title = 'Bài Nghe Cambridge Empower B1',
   subtitle = 'Lắng nghe bài nghe và làm bài tập tương tác phía dưới:',
   dialogue = [],
@@ -39,39 +43,35 @@ export function AudioTrackCard({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1.0);
   const [showTranscript, setShowTranscript] = useState(Boolean(defaultShowTranscript));
-  const [availableVoices, setAvailableVoices] = useState([]);
-  const [selectedVoiceName, setSelectedVoiceName] = useState('');
   const [hasRealAudio, setHasRealAudio] = useState(Boolean(actualAudioSrc));
   const audioRef = useRef(null);
 
   useEffect(() => {
     setHasRealAudio(Boolean(actualAudioSrc));
+    setCurrentTime(0);
+    setDuration(0);
+    setCurrentLineIndex(0);
+    setIsPlaying(false);
+    setIsPaused(false);
   }, [actualAudioSrc]);
 
-  const isVideoEpisode = isVideo || actualTrackCode.includes('06.15') || actualTrackCode.includes('06.18') || actualTitle.toLowerCase().includes('tiệm hoa');
-
   useEffect(() => {
-    const updateVoices = () => {
-      const voices = speechService.getAvailableEnglishVoices();
-      setAvailableVoices(voices);
-    };
-
-    updateVoices();
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = updateVoices;
-    }
-
     return () => {
       speechService.stop();
     };
   }, []);
 
-  const handleVoiceChange = (e) => {
-    const vName = e.target.value;
-    setSelectedVoiceName(vName);
-    speechService.setPreferredVoice(vName || null);
+  const isVideoEpisode = isVideo || actualTrackCode.includes('06.15') || actualTrackCode.includes('06.18') || actualTrackCode.includes('07.10') || actualTrackCode.includes('07.12');
+
+  const syncLineFromTime = (timeSec, totalDuration) => {
+    if (actualDialogue.length === 0 || totalDuration <= 0) return;
+    const ratio = Math.min(1, Math.max(0, timeSec / totalDuration));
+    const nextIdx = Math.min(actualDialogue.length - 1, Math.floor(ratio * actualDialogue.length));
+    setCurrentLineIndex(nextIdx);
   };
 
   const playWithTTS = (forcedIndex = null) => {
@@ -115,19 +115,21 @@ export function AudioTrackCard({
       if (isPlaying && !isPaused) {
         audioRef.current.pause();
         setIsPaused(true);
-      } else if (isPlaying && isPaused) {
-        audioRef.current.play().catch(() => { });
-        setIsPaused(false);
-      } else {
-        setIsPlaying(true);
-        setIsPaused(false);
-        audioRef.current.playbackRate = playbackRate;
-        audioRef.current.play().catch((err) => {
-          console.warn('Audio playback failed, falling back to TTS:', err);
-          setHasRealAudio(false);
-          playWithTTS();
-        });
+        return;
       }
+      if (isPlaying && isPaused) {
+        audioRef.current.play().catch(() => {});
+        setIsPaused(false);
+        return;
+      }
+      setIsPlaying(true);
+      setIsPaused(false);
+      audioRef.current.playbackRate = playbackRate;
+      audioRef.current.play().catch((err) => {
+        console.warn('Audio playback failed, falling back to TTS:', err);
+        setHasRealAudio(false);
+        playWithTTS();
+      });
       return;
     }
 
@@ -143,7 +145,41 @@ export function AudioTrackCard({
     speechService.stop();
     setIsPlaying(false);
     setIsPaused(false);
+    setCurrentTime(0);
     setCurrentLineIndex(0);
+  };
+
+  const handleSeekBySeconds = (deltaSeconds) => {
+    sfx.playClick();
+    if (actualAudioSrc && hasRealAudio && audioRef.current) {
+      const totalDur = audioRef.current.duration || duration;
+      const nextTime = clampSeekTime((audioRef.current.currentTime || 0) + deltaSeconds, totalDur);
+      audioRef.current.currentTime = nextTime;
+      setCurrentTime(nextTime);
+      syncLineFromTime(nextTime, totalDur);
+      return;
+    }
+
+    const step = deltaSeconds < 0 ? -1 : 1;
+    const nextIdx = Math.max(0, Math.min(actualDialogue.length - 1, currentLineIndex + step));
+    handleJumpToLine(nextIdx);
+  };
+
+  const handleSliderChange = (e) => {
+    const rawValue = parseFloat(e.target.value);
+    if (!Number.isFinite(rawValue)) return;
+
+    if (actualAudioSrc && hasRealAudio && audioRef.current) {
+      const totalDur = audioRef.current.duration || duration;
+      const nextTime = clampSeekTime(rawValue, totalDur);
+      audioRef.current.currentTime = nextTime;
+      setCurrentTime(nextTime);
+      syncLineFromTime(nextTime, totalDur);
+      return;
+    }
+
+    const targetIdx = Math.max(0, Math.min(actualDialogue.length - 1, Math.round(rawValue)));
+    handleJumpToLine(targetIdx);
   };
 
   const handleJumpToLine = (targetIndex) => {
@@ -152,12 +188,14 @@ export function AudioTrackCard({
     setCurrentLineIndex(targetIndex);
 
     if (actualAudioSrc && hasRealAudio && audioRef.current) {
-      const dur = audioRef.current.duration || 0;
-      if (dur > 0 && actualDialogue.length > 0) {
-        audioRef.current.currentTime = (targetIndex / actualDialogue.length) * dur;
+      const totalDur = audioRef.current.duration || duration;
+      if (totalDur > 0 && actualDialogue.length > 0) {
+        const nextTime = clampSeekTime((targetIndex / actualDialogue.length) * totalDur, totalDur);
+        audioRef.current.currentTime = nextTime;
+        setCurrentTime(nextTime);
       }
       audioRef.current.playbackRate = playbackRate;
-      audioRef.current.play().catch(() => { });
+      audioRef.current.play().catch(() => {});
       setIsPlaying(true);
       setIsPaused(false);
       return;
@@ -166,18 +204,19 @@ export function AudioTrackCard({
     playWithTTS(targetIndex);
   };
 
-  const handleRewind = () => {
-    const prevIdx = Math.max(0, currentLineIndex - 1);
-    handleJumpToLine(prevIdx);
-  };
-
-  const handleForward = () => {
-    const nextIdx = Math.min(actualDialogue.length - 1, currentLineIndex + 1);
-    handleJumpToLine(nextIdx);
-  };
-
   const handleReplay = () => {
-    handleJumpToLine(0);
+    sfx.playClick();
+    if (actualAudioSrc && hasRealAudio && audioRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.playbackRate = playbackRate;
+      audioRef.current.play().catch(() => {});
+      setCurrentTime(0);
+      setCurrentLineIndex(0);
+      setIsPlaying(true);
+      setIsPaused(false);
+      return;
+    }
+    playWithTTS(0);
   };
 
   const handleRateChange = (newRate) => {
@@ -191,13 +230,15 @@ export function AudioTrackCard({
 
   const handleSpeakSingleLine = (line) => {
     sfx.playClick();
-    speechService.speakSingleText(line.text, line.gender || 'female', playbackRate, line.speaker);
+    speechService.speakSingleText(line.text, line.gender || 'female', playbackRate);
   };
 
-  const currentLine = actualDialogue[currentLineIndex] || actualDialogue[0] || { text: '', speaker: '' };
-  const uniqueSpeakers = [...new Set(actualDialogue.map(l => l.speaker).filter(Boolean))];
+  const currentLine = actualDialogue[currentLineIndex] || actualDialogue[0] || { text: '' };
   const totalLines = actualDialogue.length || 1;
-  const progressPercent = Math.min(100, Math.max(0, ((currentLineIndex + 1) / totalLines) * 100));
+  const useRealSlider = Boolean(actualAudioSrc && hasRealAudio);
+  const sliderMax = useRealSlider ? (duration > 0 ? duration : 100) : Math.max(1, totalLines - 1);
+  const sliderValue = useRealSlider ? Math.min(currentTime, sliderMax) : Math.min(currentLineIndex, sliderMax);
+  const playedPercent = sliderMax > 0 ? Math.min(100, Math.max(0, (sliderValue / sliderMax) * 100)) : 0;
 
   return (
     <div style={{
@@ -215,20 +256,27 @@ export function AudioTrackCard({
         <audio
           ref={audioRef}
           src={actualAudioSrc}
-          preload="auto"
+          preload="metadata"
+          onLoadedMetadata={() => {
+            if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
+              setDuration(audioRef.current.duration);
+            }
+          }}
           onEnded={() => {
             setIsPlaying(false);
             setIsPaused(false);
+            setCurrentTime(0);
             setCurrentLineIndex(0);
           }}
           onTimeUpdate={() => {
-            if (audioRef.current && actualDialogue.length > 0) {
-              const dur = audioRef.current.duration || 1;
-              const cur = audioRef.current.currentTime || 0;
-              const ratio = Math.min(1, Math.max(0, cur / dur));
-              const idx = Math.min(actualDialogue.length - 1, Math.floor(ratio * actualDialogue.length));
-              setCurrentLineIndex(idx);
+            if (!audioRef.current) return;
+            const cur = audioRef.current.currentTime || 0;
+            const dur = audioRef.current.duration || duration;
+            setCurrentTime(cur);
+            if (dur > 0 && dur !== duration) {
+              setDuration(dur);
             }
+            syncLineFromTime(cur, dur);
           }}
           onError={(e) => {
             console.warn('Audio file failed to load:', actualAudioSrc, e);
@@ -237,7 +285,7 @@ export function AudioTrackCard({
         />
       )}
 
-      {/* Top Header */}
+      {/* Top Header (Clean — No Role/Voice Selector Clutter) */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{
@@ -292,57 +340,27 @@ export function AudioTrackCard({
           </div>
         </div>
 
-        {/* Voice & Speed Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-          {availableVoices.length > 0 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Giọng:</span>
-              <select
-                value={selectedVoiceName}
-                onChange={handleVoiceChange}
-                style={{
-                  background: '#2f3a46',
-                  color: 'var(--text-body)',
-                  border: '1px solid #48586a',
-                  borderRadius: '8px',
-                  padding: '4px 8px',
-                  fontSize: '0.76rem',
-                  maxWidth: '185px',
-                  outline: 'none',
-                  cursor: 'pointer'
-                }}
-              >
-                <option value="">🎭 Tự động phân vai giọng</option>
-                {availableVoices.map((v) => (
-                  <option key={v.name} value={v.name}>
-                    {v.name.replace(/Microsoft |Google /g, '')}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, marginRight: '2px' }}>Tốc độ:</span>
-            {[0.8, 1.0, 1.2].map((r) => (
-              <button
-                key={r}
-                onClick={() => handleRateChange(r)}
-                style={{
-                  background: playbackRate === r ? '#2d5868' : '#2f3a46',
-                  color: playbackRate === r ? '#eef4f7' : 'var(--text-muted)',
-                  border: `1px solid ${playbackRate === r ? '#6ba6b8' : '#48586a'}`,
-                  borderRadius: '8px',
-                  padding: '4px 9px',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                {r}x
-              </button>
-            ))}
-          </div>
+        {/* Speed Controls */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600, marginRight: '2px' }}>Tốc độ:</span>
+          {PLAYBACK_RATES.map((r) => (
+            <button
+              key={r}
+              onClick={() => handleRateChange(r)}
+              style={{
+                background: playbackRate === r ? '#2d5868' : '#2f3a46',
+                color: playbackRate === r ? '#eef4f7' : 'var(--text-muted)',
+                border: `1px solid ${playbackRate === r ? '#6ba6b8' : '#48586a'}`,
+                borderRadius: '8px',
+                padding: '4px 10px',
+                fontSize: '0.76rem',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {r}x
+            </button>
+          ))}
         </div>
       </div>
 
@@ -350,50 +368,7 @@ export function AudioTrackCard({
         {actualSubtitle}
       </p>
 
-      {/* Multi-speaker Cast Badges */}
-      {uniqueSpeakers.length >= 2 && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '8px',
-          marginBottom: '12px',
-          padding: '8px 12px',
-          background: '#2f3a46',
-          border: '1px solid #425060',
-          borderRadius: '10px'
-        }}>
-          <span style={{ fontSize: '0.74rem', color: '#8abfd1', fontWeight: 800 }}>
-            🎭 Nhân vật:
-          </span>
-          {uniqueSpeakers.map((spk, idx) => {
-            const config = speechService.getSpeakerConfig(spk);
-            const isFemale = config.gender === 'female';
-            return (
-              <span
-                key={idx}
-                style={{
-                  background: isFemale ? '#442e3b' : '#2c3d52',
-                  border: `1px solid ${isFemale ? '#7d526a' : '#4c6d91'}`,
-                  color: isFemale ? '#e8c2d6' : '#c0d6ee',
-                  fontSize: '0.74rem',
-                  fontWeight: 700,
-                  padding: '2px 9px',
-                  borderRadius: '12px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px'
-                }}
-              >
-                <span>{isFemale ? '👩' : '👨'}</span>
-                <span>{spk}</span>
-              </span>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Main Player Controls */}
+      {/* Main Player Controls + Video-style Draggable Scrubber */}
       <div style={{
         background: '#2f3a46',
         border: '1px solid #425060',
@@ -401,7 +376,7 @@ export function AudioTrackCard({
         padding: '14px 16px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '12px'
+        gap: '14px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
@@ -424,21 +399,21 @@ export function AudioTrackCard({
               }}
             >
               {isPlaying && !isPaused ? <Pause size={16} /> : <Play size={16} />}
-              <span>{isPlaying && !isPaused ? 'Tạm Dừng' : isPaused ? 'Tiếp Tục' : `Phát (${actualTrackCode})`}</span>
+              <span>{isPlaying && !isPaused ? 'Tạm Dừng' : isPaused ? 'Tiếp Tục' : 'Phát Audio'}</span>
             </button>
 
             <button
               onClick={handleStop}
-              disabled={!isPlaying && !isPaused}
+              disabled={!isPlaying && !isPaused && currentTime === 0}
               style={{
-                background: isPlaying || isPaused ? '#3f272a' : '#27303a',
-                color: isPlaying || isPaused ? '#f2cfd1' : '#64748b',
-                border: `1px solid ${isPlaying || isPaused ? '#8f4c50' : '#3a4654'}`,
+                background: isPlaying || isPaused || currentTime > 0 ? '#3f272a' : '#27303a',
+                color: isPlaying || isPaused || currentTime > 0 ? '#f2cfd1' : '#64748b',
+                border: `1px solid ${isPlaying || isPaused || currentTime > 0 ? '#8f4c50' : '#3a4654'}`,
                 borderRadius: '10px',
                 padding: '8px 12px',
                 fontSize: '0.82rem',
                 fontWeight: 700,
-                cursor: isPlaying || isPaused ? 'pointer' : 'not-allowed',
+                cursor: isPlaying || isPaused || currentTime > 0 ? 'pointer' : 'not-allowed',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '5px'
@@ -449,7 +424,8 @@ export function AudioTrackCard({
             </button>
 
             <button
-              onClick={handleRewind}
+              onClick={() => handleSeekBySeconds(-SEEK_STEP_SECONDS)}
+              title="Tua lùi 5 giây"
               style={{
                 background: '#33404e',
                 color: 'var(--text-body)',
@@ -464,12 +440,13 @@ export function AudioTrackCard({
                 gap: '5px'
               }}
             >
-              <SkipBack size={14} />
-              <span>Tua Lùi</span>
+              <Rewind size={14} />
+              <span>-5s</span>
             </button>
 
             <button
-              onClick={handleForward}
+              onClick={() => handleSeekBySeconds(SEEK_STEP_SECONDS)}
+              title="Tua tới 5 giây"
               style={{
                 background: '#33404e',
                 color: 'var(--text-body)',
@@ -484,12 +461,13 @@ export function AudioTrackCard({
                 gap: '5px'
               }}
             >
-              <span>Tua Tới</span>
-              <SkipForward size={14} />
+              <span>+5s</span>
+              <FastForward size={14} />
             </button>
 
             <button
               onClick={handleReplay}
+              title="Phát lại từ đầu"
               style={{
                 background: '#33404e',
                 color: 'var(--text-body)',
@@ -545,85 +523,41 @@ export function AudioTrackCard({
           </div>
         </div>
 
-        {/* Interactive Progress Scrubber */}
-        <div style={{ paddingTop: '8px', borderTop: '1px solid #3a4654' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.76rem', marginBottom: '6px', flexWrap: 'wrap', gap: '6px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#8abfd1', fontWeight: 800 }}>
-                📊 Tiến trình: Câu {Math.min(actualDialogue.length, currentLineIndex + 1)} / {actualDialogue.length} ({Math.round(progressPercent)}%)
-              </span>
-              {currentLine?.speaker && (
-                <span style={{ color: 'var(--text-muted)' }}>
-                  • Người nói: <b style={{ color: currentLine.gender === 'female' ? '#e8c2d6' : '#c0d6ee' }}>{currentLine.speaker}</b>
-                </span>
-              )}
-            </div>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>
-              (Bấm thanh tiến trình hoặc câu bên dưới để tua nhanh)
+        {/* Video-style Draggable Range Scrubber */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', paddingTop: '8px', borderTop: '1px solid #3a4654' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#a9d3e0', fontVariantNumeric: 'tabular-nums', minWidth: '44px' }}>
+              {useRealSlider ? formatAudioTime(currentTime) : `#${currentLineIndex + 1}`}
+            </span>
+
+            <input
+              type="range"
+              className="audio-scrubber"
+              aria-label="Thanh kéo thả tua tiến trình bài nghe"
+              min={0}
+              max={sliderMax}
+              step={useRealSlider ? 0.1 : 1}
+              value={sliderValue}
+              onChange={handleSliderChange}
+              style={{
+                background: `linear-gradient(to right, #4c8fa8 0%, #68a381 ${playedPercent}%, #1e242b ${playedPercent}%, #1e242b 100%)`
+              }}
+            />
+
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums', minWidth: '44px', textAlign: 'right' }}>
+              {useRealSlider ? formatAudioTime(duration) : `/${totalLines}`}
             </span>
           </div>
 
-          <div
-            onClick={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const clickX = e.clientX - rect.left;
-              const pct = Math.max(0, Math.min(1, clickX / rect.width));
-              const targetIdx = Math.min(actualDialogue.length - 1, Math.floor(pct * actualDialogue.length));
-              handleJumpToLine(targetIdx);
-            }}
-            style={{
-              height: '10px',
-              background: '#1e242b',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              position: 'relative',
-              overflow: 'hidden',
-              border: '1px solid #3a4654'
-            }}
-          >
-            <div style={{
-              width: `${progressPercent}%`,
-              height: '100%',
-              background: 'linear-gradient(90deg, #4c8fa8 0%, #68a381 100%)',
-              borderRadius: '6px',
-              transition: 'width 0.25s ease'
-            }} />
-          </div>
-
-          <div style={{ display: 'flex', gap: '6px', marginTop: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
-            {actualDialogue.map((line, idx) => {
-              const isCurrent = currentLineIndex === idx;
-              const isPast = currentLineIndex > idx;
-              return (
-                <button
-                  key={idx}
-                  onClick={() => handleJumpToLine(idx)}
-                  style={{
-                    background: isCurrent ? '#2d5868' : isPast ? '#273b45' : '#27303a',
-                    color: isCurrent ? '#eef4f7' : isPast ? '#a9d3e0' : 'var(--text-muted)',
-                    border: `1px solid ${isCurrent ? '#6ba6b8' : isPast ? '#4c7c8e' : '#3a4654'}`,
-                    borderRadius: '8px',
-                    padding: '3px 9px',
-                    fontSize: '0.72rem',
-                    fontWeight: isCurrent ? 800 : 600,
-                    cursor: 'pointer',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
-                >
-                  <span>#{idx + 1}</span>
-                  <span style={{ fontSize: '0.68rem', opacity: 0.9 }}>{line.speaker}</span>
-                </button>
-              );
-            })}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+            <span>Tiến trình: {Math.round(playedPercent)}%</span>
+            <span>Kéo thả thanh trượt trái / phải để tua nhanh đến vị trí mong muốn</span>
           </div>
         </div>
       </div>
 
       {/* Currently Playing Line Banner */}
-      {(isPlaying || isPaused) && currentLine && (
+      {(isPlaying || isPaused) && currentLine?.text && (
         <div style={{
           marginTop: '12px',
           padding: '12px 16px',
@@ -631,21 +565,8 @@ export function AudioTrackCard({
           borderLeft: '4px solid #6ba6b8',
           borderRadius: '10px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <span style={{
-              background: currentLine.gender === 'female' ? '#7d526a' : '#3d6387',
-              color: '#eef4f7',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              padding: '2px 8px',
-              borderRadius: '6px',
-              textTransform: 'uppercase'
-            }}>
-              {currentLine.speaker}
-            </span>
-            <span style={{ fontSize: '0.76rem', color: '#a9d3e0', fontWeight: 700 }}>
-              (Câu {currentLineIndex + 1}/{actualDialogue.length})
-            </span>
+          <div style={{ fontSize: '0.76rem', color: '#a9d3e0', fontWeight: 700, marginBottom: '4px' }}>
+            Đang phát (Câu {currentLineIndex + 1}/{actualDialogue.length})
           </div>
           <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.5 }}>
             "{currentLine.text}"
@@ -658,7 +579,7 @@ export function AudioTrackCard({
         </div>
       )}
 
-      {/* Transcript Drawer */}
+      {/* Full Transcript Drawer */}
       {showTranscript && (
         <div style={{
           marginTop: '14px',
@@ -698,20 +619,8 @@ export function AudioTrackCard({
                 }}
               >
                 <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <span style={{
-                      background: line.gender === 'female' ? '#442e3b' : '#2c3d52',
-                      color: line.gender === 'female' ? '#e8c2d6' : '#c0d6ee',
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '1px 7px',
-                      borderRadius: '6px'
-                    }}>
-                      {line.speaker}
-                    </span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>#{idx + 1}</span>
-                  </div>
                   <div style={{ fontSize: '0.92rem', color: 'var(--text-main)', fontWeight: 600, lineHeight: 1.45 }}>
+                    <span style={{ color: '#8abfd1', fontWeight: 800, marginRight: '6px' }}>#{idx + 1}</span>
                     {line.text}
                   </div>
                   {line.vi && (
