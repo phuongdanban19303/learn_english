@@ -1,149 +1,147 @@
 import React from 'react';
-import { Headphones, Mic, BookOpen, Trophy, Sparkles, Volume2, Lock, GraduationCap } from 'lucide-react';
+import { Trophy, Sparkles, BookOpenCheck } from 'lucide-react';
 import { sfx } from '../services/soundEffects';
 
-export function Navbar({ activeSkill, onSelectSkill, activeLevel, onSelectLevel, totalScore }) {
-  return (
-    <header className="glass-panel" style={{
-      margin: '16px auto 24px auto',
-      maxWidth: '1200px',
-      padding: '12px 24px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      flexWrap: 'wrap',
-      gap: '16px'
-    }}>
-      
-      {/* Brand */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <div style={{
-          width: '42px',
-          height: '42px',
-          borderRadius: '12px',
-          background: 'linear-gradient(135deg, #0284c7 0%, #6366f1 100%)',
+  export function Navbar({ activeUnit = 'unit7', onSelectUnit, totalScore }) {
+    const handleSelect = (unitId) => {
+      if (unitId !== 'unit6' && unitId !== 'unit7') return;
+      sfx.playClick();
+      if (typeof onSelectUnit === 'function') {
+        onSelectUnit(unitId);
+      }
+    };
+
+    return (
+      <header
+        className="glass-panel"
+        style={{
+          margin: '16px auto 24px auto',
+          maxWidth: '1180px',
+          padding: '14px 24px',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 0 20px rgba(56, 189, 248, 0.4)'
-        }}>
-          <Sparkles size={22} color="white" />
-        </div>
-        <div>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-main)' }}>
-            CAMBRIDGE ARENA
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '16px',
+          background: 'linear-gradient(135deg, #27303a 0%, #242f3b 100%)',
+          border: '1px solid #3a4654'
+        }}
+      >
+        {/* Brand */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div
+            style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '14px',
+              background: 'linear-gradient(135deg, #4c8fa8 0%, #68a381 100%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 6px 16px rgba(10, 14, 20, 0.32)'
+            }}
+          >
+            <Sparkles size={22} color="#eef4f7" />
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--accent-cyan)', fontWeight: 600, letterSpacing: '0.05em' }}>
-            EMPOWER B1 INTERMEDIATE
+          <div>
+            <div style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-main)' }}>
+              CAMBRIDGE EMPOWER B1
+            </div>
+            <div style={{ fontSize: '0.76rem', color: '#8abfd1', fontWeight: 700, letterSpacing: '0.04em' }}>
+              HỌC TIẾNG ANH TƯƠNG TÁC • UNIT 6 &amp; UNIT 7
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Track Nav */}
-      <div style={{ display: 'flex', gap: '8px', background: 'rgba(15, 23, 42, 0.6)', padding: '4px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', flexWrap: 'wrap' }}>
-        
-        {/* Unit 6: Problems & Advice (Primary / New) */}
-        <button
-          onClick={() => {
-            sfx.playClick();
-            onSelectSkill('unit6');
-          }}
-          style={{
-            background: activeSkill === 'unit6' ? 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)' : 'transparent',
-            color: activeSkill === 'unit6' ? '#ffffff' : 'var(--text-main)',
-            border: activeSkill === 'unit6' ? '1px solid #38bdf8' : 'none',
-            borderRadius: '8px',
-            padding: '8px 16px',
-            fontWeight: 700,
-            fontSize: '0.86rem',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            transition: 'all 0.2s ease',
-            boxShadow: activeSkill === 'unit6' ? '0 4px 12px rgba(2, 132, 199, 0.4)' : 'none'
-          }}
-        >
-          <GraduationCap size={18} />
-          <span>Unit 6: Problems & Advice (Trọn Bộ)</span>
-          <span style={{ fontSize: '0.65rem', background: '#38bdf8', color: '#0f172a', padding: '1px 6px', borderRadius: '4px', fontWeight: 800 }}>NEW</span>
+            {/* Unit Switcher (Unit 7 & Unit 6) */}
+      <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              background: '#1e242b',
+              padding: '5px',
+              borderRadius: '14px',
+              border: '1px solid #3a4654',
+              flexWrap: 'wrap'
+            }}
+          >
+            <button
+              onClick={() => handleSelect('unit7')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: activeUnit === 'unit7' ? 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)' : 'transparent',
+                border: activeUnit === 'unit7' ? '1px solid #6ba6b8' : '1px solid transparent',
+                color: activeUnit === 'unit7' ? '#eef4f7' : 'var(--text-muted)',
+                borderRadius: '10px',
+                padding: '7px 14px',
+                fontWeight: 700,
+            fontSize: '0.84rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              <BookOpenCheck size={16} />
+          <span>Unit 7: Changes</span>
+          <span
+            style={{
+              fontSize: '0.66rem',
+              background: '#253c34',
+              color: '#c8e6d5',
+              border: '1px solid #4c7f65',
+              padding: '1px 6px',
+              borderRadius: '6px',
+              fontWeight: 800
+            }}
+          >
+            NEW
+          </span>
         </button>
 
-        {/* Unit 5 Full Mastery */}
         <button
-          onClick={() => {
-            sfx.playClick();
-            onSelectSkill('unit5');
-          }}
+          onClick={() => handleSelect('unit6')}
           style={{
-            background: activeSkill === 'unit5' ? 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)' : 'transparent',
-            color: activeSkill === 'unit5' ? '#ffffff' : 'var(--text-main)',
-            border: activeSkill === 'unit5' ? '1px solid #38bdf8' : 'none',
-            borderRadius: '8px',
-            padding: '8px 16px',
-            fontWeight: 700,
-            fontSize: '0.86rem',
-            cursor: 'pointer',
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            transition: 'all 0.2s ease',
-            boxShadow: activeSkill === 'unit5' ? '0 4px 12px rgba(2, 132, 199, 0.4)' : 'none'
-          }}
-        >
-          <GraduationCap size={18} />
-          <span>Unit 5: Work & Jobs</span>
-        </button>
-
-        {/* Listening Detective Mini-game */}
-        <button
-          onClick={() => {
-            sfx.playClick();
-            onSelectSkill('listening');
-          }}
-          style={{
-            background: activeSkill === 'listening' ? 'var(--accent-cyan)' : 'transparent',
-            color: activeSkill === 'listening' ? '#090d16' : 'var(--text-muted)',
-            border: 'none',
-            borderRadius: '8px',
-            padding: '8px 16px',
+            background: activeUnit === 'unit6' ? 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)' : 'transparent',
+            border: activeUnit === 'unit6' ? '1px solid #6ba6b8' : '1px solid transparent',
+            color: activeUnit === 'unit6' ? '#eef4f7' : 'var(--text-muted)',
+            borderRadius: '10px',
+            padding: '7px 14px',
             fontWeight: 700,
-            fontSize: '0.85rem',
+            fontSize: '0.84rem',
             cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
             transition: 'all 0.2s ease'
           }}
         >
-          <Headphones size={16} />
-          <span>Case Study Game</span>
-        </button>
+        <BookOpenCheck size={16} />
+        <span>Unit 6: Problems &amp; Advice</span>
+      </button>
+      </div >
 
-      </div>
-
-      {/* Level Selector & Score Badge */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        
-        {/* Total Score Badge */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
+      {/* Score Badge */ }
+      < div
+    style = {{
+      display: 'flex',
+        alignItems: 'center',
           gap: '8px',
-          background: 'rgba(245, 158, 11, 0.12)',
-          border: '1px solid rgba(245, 158, 11, 0.3)',
-          padding: '6px 14px',
-          borderRadius: 'var(--radius-full)',
-          color: 'var(--accent-amber)',
-          fontWeight: 700,
-          fontSize: '0.9rem'
-        }}>
-          <Trophy size={16} />
-          <span>{totalScore} pts</span>
-        </div>
-
-      </div>
-
-    </header>
+            background: '#3b3324',
+              border: '1px solid #8c6d3b',
+                padding: '7px 16px',
+                  borderRadius: 'var(--radius-full)',
+                    color: '#f3dfb8',
+                      fontWeight: 800,
+                        fontSize: '0.9rem',
+                          boxShadow: '0 4px 12px rgba(10, 14, 20, 0.28)'
+    }
+  }
+      >
+        <Trophy size={16} color="#d0a45c" />
+        <span>{totalScore} pts</span>
+      </div >
+    </header >
   );
 }

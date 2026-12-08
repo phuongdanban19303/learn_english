@@ -155,8 +155,8 @@ Best wishes,`
       <div className="glass-panel" style={{
         padding: '28px',
         marginBottom: '24px',
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%)',
-        border: '1px solid rgba(56, 189, 248, 0.3)',
+        background: 'linear-gradient(135deg, #27303a 0%, #24353f 60%, #243632 100%)',
+        border: '1px solid #426878',
         borderRadius: '18px',
         position: 'relative',
         overflow: 'hidden'
@@ -167,26 +167,26 @@ Best wishes,`
               <span className="badge-tag badge-b1" style={{ fontSize: '0.8rem', padding: '4px 10px' }}>
                 CAMBRIDGE EMPOWER B1 • UNIT 6
               </span>
-              <span style={{ fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.8rem', color: '#8abfd1', fontWeight: 600 }}>
                 100% CẢ 2 CUỐN SÁCH (STUDENT'S BOOK & WORKBOOK)
               </span>
             </div>
 
-            <h1 style={{ fontSize: '2.4rem', color: '#ffffff', fontWeight: 800, margin: '0 0 10px 0', letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '2.4rem', color: 'var(--text-main)', fontWeight: 800, margin: '0 0 10px 0', letterSpacing: '-0.02em' }}>
               Unit 6: Problems and Advice
             </h1>
-            <p style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: '1.6', margin: 0 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: '1.6', margin: 0 }}>
               Khám phá cách giải quyết những rắc rối đời thường, kỹ năng xử lý tình huống nguy hiểm đến tính mạng (lặn biển Biển Đỏ, rơi tự do 6,000m), nghệ thuật biểu đạt sự đồng cảm (Showing Sympathy) và viết email tư vấn chuẩn mực Cambridge B1.
             </p>
 
             <div style={{ display: 'flex', gap: '12px', marginTop: '16px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.82rem', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
+              <span style={{ fontSize: '0.82rem', background: '#2b404c', color: '#8abfd1', padding: '4px 12px', borderRadius: '20px', border: '1px solid #426878' }}>
                 🎧 24 Audio MP3 Gốc + Timeline VTT
               </span>
-              <span style={{ fontSize: '0.82rem', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
+              <span style={{ fontSize: '0.82rem', background: '#243831', color: '#a3cfb6', padding: '4px 12px', borderRadius: '20px', border: '1px solid #3a6351' }}>
                 🎯 Imperatives & should
               </span>
-              <span style={{ fontSize: '0.82rem', background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
+              <span style={{ fontSize: '0.82rem', background: '#2e2e42', color: '#c3c0e8', padding: '4px 12px', borderRadius: '20px', border: '1px solid #5a5880' }}>
                 ✨ to + infinitive & -ed/-ing
               </span>
             </div>
@@ -194,16 +194,16 @@ Best wishes,`
 
           <div style={{ textAlign: 'right' }}>
             <div style={{
-              background: 'rgba(15, 23, 42, 0.8)',
-              border: '1px solid rgba(56, 189, 248, 0.4)',
+              background: '#2f3a46',
+              border: '1px solid #4c7c8e',
               borderRadius: '14px',
               padding: '16px 20px',
               textAlign: 'center',
-              boxShadow: '0 8px 20px rgba(0,0,0,0.4)'
+              boxShadow: '0 8px 20px rgba(10, 14, 20, 0.28)'
             }}>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tiến độ Unit 6</div>
-              <div style={{ fontSize: '2rem', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>100% SẴN SÀNG</div>
-              <div style={{ fontSize: '0.75rem', color: '#4ade80', marginTop: '4px' }}>Đầy đủ sách bài học & bài tập</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tiến độ Unit 6</div>
+              <div style={{ fontSize: '2rem', fontWeight: 800, color: '#8abfd1', marginTop: '4px' }}>100% SẴN SÀNG</div>
+              <div style={{ fontSize: '0.75rem', color: '#a3cfb6', marginTop: '4px' }}>Đầy đủ sách bài học & bài tập</div>
             </div>
           </div>
         </div>
@@ -225,33 +225,32 @@ Best wishes,`
           }}
           style={{
             background: activeTab !== 'workbook'
-              ? 'linear-gradient(135deg, rgba(2, 132, 199, 0.3) 0%, rgba(37, 99, 235, 0.2) 100%)'
-              : 'rgba(15, 23, 42, 0.6)',
-            border: activeTab !== 'workbook' ? '2px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.1)',
+              ? 'linear-gradient(135deg, #28424e 0%, #273949 100%)'
+              : '#2f3a46',
+            border: activeTab !== 'workbook' ? '2px solid #4c8fa8' : '1px solid #3a4654',
             borderRadius: '14px',
-            padding: '14px 18px',
-            color: 'white',
+            padding: '14px 18px', color: 'var(--text-main)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: activeTab !== 'workbook' ? '0 4px 16px rgba(2, 132, 199, 0.3)' : 'none',
+            boxShadow: activeTab !== 'workbook' ? '0 4px 16px #2b404c' : 'none',
             transition: 'all 0.2s ease'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '1.8rem' }}>📘</span>
             <div style={{ textAlign: 'left' }}>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: activeTab !== 'workbook' ? '#38bdf8' : '#e2e8f0' }}>
+              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: activeTab !== 'workbook' ? '#8abfd1' : 'var(--text-body)' }}>
                 SÁCH HỌC SINH (Student's Book)
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Trang 57 - 66 • Getting Started, 6A, 6B, 6C, 6D, Review
               </div>
             </div>
           </div>
           {activeTab !== 'workbook' && (
-            <span style={{ background: '#0284c7', color: 'white', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
+            <span style={{ background: '#4c8fa8', color: '#eef4f7', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
               ĐANG HỌC
             </span>
           )}
@@ -264,37 +263,36 @@ Best wishes,`
           }}
           style={{
             background: activeTab === 'workbook'
-              ? 'linear-gradient(135deg, rgba(244, 63, 94, 0.35) 0%, rgba(190, 18, 60, 0.25) 100%)'
-              : 'rgba(15, 23, 42, 0.6)',
-            border: activeTab === 'workbook' ? '2px solid #f43f5e' : '1px solid rgba(255, 255, 255, 0.1)',
+              ? 'linear-gradient(135deg, #49302e 0%, #3d2e29 100%)'
+              : '#2f3a46',
+            border: activeTab === 'workbook' ? '2px solid #99503b' : '1px solid #3a4654',
             borderRadius: '14px',
-            padding: '14px 18px',
-            color: 'white',
+            padding: '14px 18px', color: 'var(--text-main)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: activeTab === 'workbook' ? '0 4px 16px rgba(244, 63, 94, 0.35)' : 'none',
+            boxShadow: activeTab === 'workbook' ? '0 4px 16px #473130' : 'none',
             transition: 'all 0.2s ease'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '1.8rem' }}>📕</span>
             <div style={{ textAlign: 'left' }}>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: activeTab === 'workbook' ? '#f43f5e' : '#e2e8f0' }}>
+              <div style={{ fontWeight: 800, fontSize: '0.98rem', color: activeTab === 'workbook' ? '#dfa092' : 'var(--text-body)' }}>
                 SÁCH BÀI TẬP (Workbook) - ĐẦY ĐỦ 100%
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Trang 34 - 39 • 26 Bài Tập, WB Audio 06.01 - 06.05
               </div>
             </div>
           </div>
           {activeTab === 'workbook' ? (
-            <span style={{ background: '#f43f5e', color: 'white', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
+            <span style={{ background: '#99503b', color: '#eef4f7', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
               ĐANG HỌC
             </span>
           ) : (
-            <span style={{ background: 'rgba(244, 63, 94, 0.2)', color: '#fda4af', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
+            <span style={{ background: '#473130', color: '#e6aba0', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
               MỞ SÁCH BÀI TẬP
             </span>
           )}
@@ -305,12 +303,12 @@ Best wishes,`
           NAVIGATION TABS (6 PHÂN HỆ TOÀN DIỆN)
          ======================================================== */}
       <div style={{
-        display: 'flex',
-        gap: '8px',
-        overflowX: 'auto',
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+        gap: '10px',
         paddingBottom: '12px',
         marginBottom: '20px',
-        borderBottom: '1px solid rgba(255,255,255,0.1)'
+        borderBottom: '1px solid #3a4654'
       }}>
         {[
           { id: 'vocab_theory', label: '1. Khởi Động & Từ Vựng', icon: Compass, badge: 'SB 57-59 & WB 34' },
@@ -331,12 +329,12 @@ Best wishes,`
               }}
               style={{
                 background: isActive
-                  ? (tab.id === 'workbook' ? 'linear-gradient(135deg, #f43f5e 0%, #be123c 100%)' : 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)')
-                  : 'rgba(15, 23, 42, 0.6)',
-                color: isActive ? '#ffffff' : '#94a3b8',
+                  ? (tab.id === 'workbook' ? 'linear-gradient(135deg, #99503b 0%, #7d3f2e 100%)' : 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)')
+                  : '#2f3a46',
+                color: isActive ? '#eef4f7' : 'var(--text-body)',
                 border: isActive
-                  ? (tab.id === 'workbook' ? '1px solid #fda4af' : '1px solid #38bdf8')
-                  : '1px solid rgba(255,255,255,0.08)',
+                  ? (tab.id === 'workbook' ? '1px solid #85483a' : '1px solid #4c8fa8')
+                  : '1px solid #3a4654',
                 borderRadius: '12px',
                 padding: '12px 18px',
                 fontWeight: 700,
@@ -345,10 +343,9 @@ Best wishes,`
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.2s ease',
+                                transition: 'all 0.2s ease',
                 boxShadow: isActive
-                  ? (tab.id === 'workbook' ? '0 6px 18px rgba(244, 63, 94, 0.4)' : '0 6px 18px rgba(2, 132, 199, 0.4)')
+                  ? (tab.id === 'workbook' ? '0 6px 18px #9e675d' : '0 6px 18px rgba(10, 14, 20, 0.32)')
                   : 'none'
               }}
             >
@@ -371,36 +368,36 @@ Best wishes,`
           {/* Section: Getting Started p. 57 */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <Compass size={22} color="#38bdf8" />
-              <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: 0 }}>
+              <Compass size={22} color="#8abfd1" />
+              <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: 0 }}>
                 Getting Started: Extreme Experiences & Fears (Student's Book p. 57)
               </h2>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '20px' }}>
-              <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid #334155' }}>
+              <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid #425060' }}>
                 <img
-                  src="/extracted_images/student_book_page_1_1240x1754.jpg"
+                  src="/extracted_images/unit6_p57_skydiving.jpg"
                   alt="Skydiving over high-rise city"
-                  style={{ width: '100%', height: '360px', objectFit: 'cover', objectPosition: 'center 20%' }}
+                  style={{ width: '100%', height: '360px', objectFit: 'cover', objectPosition: 'center center' }}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = FALLBACK_HERO_IMG;
                   }}
                 />
-                <div style={{ padding: '12px', background: '#0f172a', fontSize: '0.85rem', color: '#94a3b8' }}>
-                  📸 <strong>Ảnh gốc Student's Book p. 57</strong>: Cú nhảy dù mạo hiểm (BASE jumping) từ đỉnh tháp chọc trời.
+                <div style={{ padding: '12px', background: '#2f3a46', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  📸 <strong>Minh họa Student's Book p. 57</strong>: Cú nhảy dù mạo hiểm (BASE jumping) từ đỉnh tháp chọc trời.
                 </div>
               </div>
 
               <div>
-                <p style={{ color: '#cbd5e1', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                <p style={{ color: 'var(--text-body)', fontSize: '0.95rem', lineHeight: '1.6' }}>
                   Quan sát hình ảnh và trả lời các câu hỏi khám phá tâm lý con người trước những tình huống mạo hiểm tột độ:
                 </p>
 
                 {unit6Data.studentsBook.gettingStarted.questions.map((q, idx) => (
-                  <div key={q.id} style={{ marginBottom: '16px', background: 'rgba(15, 23, 42, 0.7)', padding: '14px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-                    <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.92rem', marginBottom: '8px' }}>
+                  <div key={q.id} style={{ marginBottom: '16px', background: '#2f3a46', padding: '14px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
+                    <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.92rem', marginBottom: '8px' }}>
                       {q.question}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -419,11 +416,11 @@ Best wishes,`
                               textAlign: 'left',
                               padding: '8px 12px',
                               borderRadius: '8px',
-                              border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                              border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                               background: gsSubmitted
-                                ? (isCorrect ? 'rgba(34, 197, 94, 0.2)' : (isChosen ? 'rgba(239, 68, 68, 0.2)' : 'transparent'))
-                                : (isChosen ? 'rgba(56, 189, 248, 0.15)' : 'rgba(30, 41, 59, 0.5)'),
-                              color: '#e2e8f0',
+                                ? (isCorrect ? '#253c34' : (isChosen ? '#3f272a' : 'transparent'))
+                                : (isChosen ? '#2b404c' : '#2f3a46'),
+                              color: 'var(--text-main)',
                               fontSize: '0.86rem',
                               cursor: gsSubmitted ? 'default' : 'pointer'
                             }}
@@ -434,7 +431,7 @@ Best wishes,`
                       })}
                     </div>
                     {gsSubmitted && (
-                      <div style={{ marginTop: '8px', fontSize: '0.82rem', color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)', padding: '8px', borderRadius: '6px' }}>
+                      <div style={{ marginTop: '8px', fontSize: '0.82rem', color: '#8abfd1', background: '#283844', padding: '8px', borderRadius: '6px' }}>
                         💡 <strong>Giải thích</strong>: {q.explanation}
                       </div>
                     )}
@@ -449,8 +446,8 @@ Best wishes,`
                       addScore(30);
                     }}
                     style={{
-                      background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                      color: 'white',
+                      background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                      color: '#eef4f7',
                       border: 'none',
                       borderRadius: '8px',
                       padding: '10px 20px',
@@ -467,7 +464,7 @@ Best wishes,`
                       setGsSubmitted(false);
                       setGsAnswers({});
                     }}
-                    style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                    style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
                   >
                     Làm Lại
                   </button>
@@ -480,10 +477,10 @@ Best wishes,`
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
-                <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: 0 }}>
+                <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: 0 }}>
                   Từ Vựng Trọng Tâm Unit 6 (Ảnh Chụp Sắc Nét & IPA Chuẩn)
                 </h2>
-                <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: '4px 0 0 0' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '4px 0 0 0' }}>
                   Bao gồm: Verbs with Dependent Prepositions, -ed/-ing Adjectives và Cụm từ Lặn Biển Mạo Hiểm
                 </p>
               </div>
@@ -494,8 +491,8 @@ Best wishes,`
                 <div
                   key={v.id}
                   style={{
-                    background: '#0f172a',
-                    border: '1px solid #1e293b',
+                    background: '#2f3a46',
+                    border: '1px solid #2f3a46',
                     borderRadius: '14px',
                     overflow: 'hidden',
                     display: 'flex',
@@ -504,11 +501,11 @@ Best wishes,`
                   }}
                   onMouseEnter={e => {
                     e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.borderColor = '#38bdf8';
+                    e.currentTarget.style.borderColor = '#4c8fa8';
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.borderColor = '#1e293b';
+                    e.currentTarget.style.borderColor = '#2f3a46';
                   }}
                 >
                   <img
@@ -523,15 +520,15 @@ Best wishes,`
                   <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                       <div>
-                        <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>{v.word}</div>
-                        <div style={{ fontSize: '0.85rem', color: '#38bdf8', fontFamily: 'monospace' }}>{v.ipa}</div>
+                        <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>{v.word}</div>
+                        <div style={{ fontSize: '0.85rem', color: '#8abfd1', fontFamily: 'monospace' }}>{v.ipa}</div>
                       </div>
                       <button
                         onClick={() => handleSpeak(v.word)}
                         style={{
-                          background: 'rgba(56, 189, 248, 0.15)',
+                          background: '#2b404c',
                           border: 'none',
-                          color: '#38bdf8',
+                          color: '#8abfd1',
                           width: '36px',
                           height: '36px',
                           borderRadius: '50%',
@@ -545,15 +542,15 @@ Best wishes,`
                       </button>
                     </div>
 
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#4ade80', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#a3cfb6', marginBottom: '8px' }}>
                       {v.meaning}
                     </div>
 
-                    <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: '1.5', margin: '0 0 10px 0', flex: 1 }}>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.5', margin: '0 0 10px 0', flex: 1 }}>
                       {v.description}
                     </p>
 
-                    <div style={{ background: '#1e293b', padding: '10px', borderRadius: '8px', fontSize: '0.82rem', color: '#cbd5e1' }}>
+                    <div style={{ background: '#2f3a46', padding: '10px', borderRadius: '8px', fontSize: '0.82rem', color: 'var(--text-main)' }}>
                       <em>"{v.example}"</em>
                     </div>
                   </div>
@@ -564,17 +561,17 @@ Best wishes,`
 
           {/* Section: 6A Vocabulary 3a & 3c (Verbs with Prepositions Exercises) */}
           <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
-            <h3 style={{ fontSize: '1.25rem', color: '#ffffff', marginBottom: '6px' }}>
+            <h3 style={{ fontSize: '1.25rem', color: 'var(--text-main)', marginBottom: '6px' }}>
               Luyện Tập 6A: Giới Từ Đi Kèm Động Từ (Student's Book p. 59 3a & 3c)
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '18px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '18px' }}>
               Điền giới từ thích hợp: <code>at, about (x2), with, to, on</code>
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px', marginBottom: '20px' }}>
               {unit6Data.studentsBook.unit6A.vocab3a.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '12px 16px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.9rem', marginBottom: '8px' }}>{item.prompt}</div>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '12px 16px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
+                  <div style={{ color: 'var(--text-body)', fontSize: '0.9rem', marginBottom: '8px' }}>{item.prompt}</div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     {['with', 'to', 'at', 'on', 'about'].map(prep => {
                       const isSelected = vocabPrepAnswers[item.id] === prep;
@@ -590,11 +587,11 @@ Best wishes,`
                           style={{
                             padding: '6px 12px',
                             borderRadius: '6px',
-                            border: isSelected ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isSelected ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: vocabPrepSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isSelected ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                              : (isSelected ? '#0284c7' : '#1e293b'),
-                            color: 'white',
+                              ? (isCorrect ? '#3a6351' : (isSelected ? '#733e42' : 'transparent'))
+                              : (isSelected ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.82rem',
                             cursor: vocabPrepSubmitted ? 'default' : 'pointer'
                           }}
@@ -605,7 +602,7 @@ Best wishes,`
                     })}
                   </div>
                   {vocabPrepSubmitted && (
-                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#4ade80' }}>
+                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#a3cfb6' }}>
                       Đáp án đúng: <strong>{item.answer}</strong> ({item.explanation})
                     </div>
                   )}
@@ -621,8 +618,8 @@ Best wishes,`
                   addScore(30);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 20px',
@@ -639,7 +636,7 @@ Best wishes,`
                   setVocabPrepSubmitted(false);
                   setVocabPrepAnswers({});
                 }}
-                style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -653,18 +650,18 @@ Best wishes,`
               <div style={{
                 marginTop: '20px',
                 padding: '20px',
-                background: 'rgba(15, 23, 42, 0.8)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: '#2f3a46',
+                border: '1px solid #426878',
                 borderRadius: '14px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Layers size={20} color="#38bdf8" />
-                    <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1.15rem', fontWeight: 800 }}>
+                    <Layers size={20} color="#8abfd1" />
+                    <h3 style={{ margin: 0, color: 'var(--text-main)', fontSize: '1.15rem', fontWeight: 800 }}>
                       Bài Tập 3c & 3d: Ghép Nửa Câu Tạo 8 Lời Khuyên Hoàn Chỉnh (Student's Book p. 59)
                     </h3>
                   </div>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                     Lắng nghe Audio 06.05 phía trên và chọn nửa câu (a–h) phù hợp
                   </span>
                 </div>
@@ -682,10 +679,10 @@ Best wishes,`
                       <div
                         key={item.id}
                         style={{
-                          background: 'rgba(30, 41, 59, 0.7)',
+                          background: '#2f3a46',
                           border: vocabHalvesSubmitted
-                            ? (isCorrect ? '1px solid #4ade80' : '1px solid #f87171')
-                            : '1px solid rgba(255, 255, 255, 0.1)',
+                            ? (isCorrect ? '1px solid #4c7f65' : '1px solid #8f4c50')
+                            : '1px solid #3a4654',
                           borderRadius: '10px',
                           padding: '14px',
                           display: 'flex',
@@ -694,13 +691,13 @@ Best wishes,`
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ color: '#38bdf8', fontWeight: 700, fontSize: '0.94rem' }}>
+                          <span style={{ color: '#8abfd1', fontWeight: 700, fontSize: '0.94rem' }}>
                             {item.half1} _______
                           </span>
                           <button
                             onClick={() => handleSpeak(`${item.half1} ${item.half2}`)}
                             title="Nghe câu hoàn chỉnh"
-                            style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
                           >
                             <Volume2 size={16} />
                           </button>
@@ -731,11 +728,11 @@ Best wishes,`
                                 style={{
                                   padding: '7px 10px',
                                   borderRadius: '6px',
-                                  border: isSelected ? '2px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
+                                  border: isSelected ? '2px solid #4c8fa8' : '1px solid #3a4654',
                                   background: vocabHalvesSubmitted
-                                    ? (isOptionCorrect ? 'rgba(34, 197, 94, 0.35)' : (isSelected ? 'rgba(239, 68, 68, 0.35)' : '#1e293b'))
-                                    : (isSelected ? '#0284c7' : '#1e293b'),
-                                  color: 'white',
+                                    ? (isOptionCorrect ? '#253c34' : (isSelected ? '#3f272a' : '#2f3a46'))
+                                    : (isSelected ? '#2b404c' : '#2f3a46'),
+                                  color: 'var(--text-main)',
                                   fontSize: '0.82rem',
                                   fontWeight: isSelected ? 700 : 500,
                                   textAlign: 'left',
@@ -746,8 +743,8 @@ Best wishes,`
                                 }}
                               >
                                 <span style={{
-                                  background: isSelected ? 'white' : 'rgba(255,255,255,0.1)',
-                                  color: isSelected ? '#0284c7' : '#cbd5e1',
+                                  background: isSelected ? '#4c8fa8' : '#3a4654',
+                                  color: isSelected ? '#eef4f7' : 'var(--text-body)',
                                   borderRadius: '4px',
                                   padding: '1px 6px',
                                   fontWeight: 800,
@@ -765,10 +762,10 @@ Best wishes,`
                           <div style={{
                             marginTop: '4px',
                             padding: '8px',
-                            background: isCorrect ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                            background: isCorrect ? '#243831' : '#382427',
                             borderRadius: '6px',
                             fontSize: '0.82rem',
-                            color: isCorrect ? '#4ade80' : '#fca5a5',
+                            color: isCorrect ? '#a3cfb6' : '#8f4c50',
                             fontWeight: 600
                           }}>
                             {isCorrect
@@ -790,14 +787,14 @@ Best wishes,`
                         addScore(30);
                       }}
                       style={{
-                        background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                        color: 'white',
+                        background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                        color: '#eef4f7',
                         border: 'none',
                         borderRadius: '8px',
                         padding: '10px 22px',
                         fontWeight: 800,
                         cursor: 'pointer',
-                        boxShadow: '0 4px 14px rgba(2, 132, 199, 0.4)'
+                        boxShadow: '0 4px 14px rgba(10, 14, 20, 0.32)'
                       }}
                     >
                       Nộp Bài Ghép Câu 3c (+30 Điểm)
@@ -809,7 +806,7 @@ Best wishes,`
                         setVocabHalvesSubmitted(false);
                         setVocabHalves({});
                       }}
-                      style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 18px', cursor: 'pointer', fontWeight: 600 }}
+                      style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 18px', cursor: 'pointer', fontWeight: 600 }}
                     >
                       Làm Lại
                     </button>
@@ -830,11 +827,11 @@ Best wishes,`
           
           {/* Theory Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '24px' }}>
-            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #38bdf8' }}>
-              <h3 style={{ color: '#38bdf8', fontSize: '1.2rem', marginTop: 0 }}>
+            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #4c8fa8' }}>
+              <h3 style={{ color: '#8abfd1', fontSize: '1.2rem', marginTop: 0 }}>
                 1. Imperatives (Câu Mệnh Lệnh)
               </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--text-body)', fontSize: '0.88rem', lineHeight: '1.6' }}>
                 • <strong>Khẳng định</strong>: Dùng động từ nguyên mẫu không 'to' (Infinitive) để đưa ra lời khuyên mạnh mẽ hoặc hướng dẫn trực tiếp.<br />
                 <em>Ví dụ: "Turn on the TV while you clean." / "Eat a healthy breakfast."</em><br />
                 • <strong>Phủ định</strong>: Dùng <code>Don't + verb</code> (KHÔNG dùng 'Don't you' hay 'Not verb').<br />
@@ -842,11 +839,11 @@ Best wishes,`
               </p>
             </div>
 
-            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #22c55e' }}>
-              <h3 style={{ color: '#4ade80', fontSize: '1.2rem', marginTop: 0 }}>
+            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #4c7f65' }}>
+              <h3 style={{ color: '#a3cfb6', fontSize: '1.2rem', marginTop: 0 }}>
                 2. Should / Shouldn't (Lời Khuyên)
               </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--text-body)', fontSize: '0.88rem', lineHeight: '1.6' }}>
                 • Dùng <code>should + infinitive</code> để khuyên ai đó nên làm gì vì đó là ý hay.<br />
                 <em>Ví dụ: "You should try to drink less coffee."</em><br />
                 • Dùng <code>shouldn't + infinitive</code> (không dùng 'to' và không dùng đuôi '-ing').<br />
@@ -855,11 +852,11 @@ Best wishes,`
               </p>
             </div>
 
-            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #c084fc' }}>
-              <h3 style={{ color: '#c084fc', fontSize: '1.2rem', marginTop: 0 }}>
+            <div className="glass-panel" style={{ padding: '20px', borderRadius: '16px', borderLeft: '4px solid #6c6996' }}>
+              <h3 style={{ color: '#c3c0e8', fontSize: '1.2rem', marginTop: 0 }}>
                 3. Uses of to + infinitive (4 Cách Dùng)
               </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--text-body)', fontSize: '0.88rem', lineHeight: '1.6' }}>
                 1. <strong>Chỉ mục đích</strong>: <em>"I looked at my watch to see how deep we were."</em><br />
                 2. <strong>Sau động từ nhất định</strong>: <em>"I wanted to get out."</em> (want, decide, hope, try, need)<br />
                 3. <strong>Sau tính từ</strong>: <em>"I was happy to be alive." / "It's difficult to find."</em><br />
@@ -870,17 +867,17 @@ Best wishes,`
 
           {/* Exercise: 6A Grammar 2a (Student's Book p. 58) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#ffffff', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-main)', marginBottom: '8px' }}>
               Bài Tập 1: Điền Dạng Động Từ Chuẩn (Student's Book p. 58 - 2a)
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '16px' }}>
               Chọn động từ chính xác dựa theo bài học "How to Deal with Life's Little Problems":
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px' }}>
               {unit6Data.studentsBook.unit6A.grammar2a.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '14px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.92rem', marginBottom: '8px' }}>{item.sentence}</div>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '14px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
+                  <div style={{ color: 'var(--text-body)', fontSize: '0.92rem', marginBottom: '8px' }}>{item.sentence}</div>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     {item.options.map(opt => {
                       const isChosen = grammar2aAnswers[item.id] === opt;
@@ -896,11 +893,11 @@ Best wishes,`
                           style={{
                             padding: '6px 14px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: grammar2aSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isChosen ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                              : (isChosen ? '#0284c7' : '#1e293b'),
-                            color: 'white',
+                              ? (isCorrect ? '#3a6351' : (isChosen ? '#733e42' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.85rem',
                             cursor: grammar2aSubmitted ? 'default' : 'pointer'
                           }}
@@ -911,7 +908,7 @@ Best wishes,`
                     })}
                   </div>
                   {grammar2aSubmitted && (
-                    <div style={{ marginTop: '6px', fontSize: '0.8rem', color: '#38bdf8' }}>
+                    <div style={{ marginTop: '6px', fontSize: '0.8rem', color: '#8abfd1' }}>
                       💡 Quy tắc: {item.rule} — {item.explanation}
                     </div>
                   )}
@@ -927,8 +924,8 @@ Best wishes,`
                   addScore(25);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 20px',
@@ -945,7 +942,7 @@ Best wishes,`
                   setGrammar2aSubmitted(false);
                   setGrammar2aAnswers({});
                 }}
-                style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -953,7 +950,7 @@ Best wishes,`
 
             {/* Pronunciation 6A: Audio 06.03 & 06.04 */}
             <div style={{ marginTop: '24px' }}>
-              <h4 style={{ color: '#38bdf8', fontSize: '1.05rem', margin: '0 0 10px 0' }}>
+              <h4 style={{ color: '#8abfd1', fontSize: '1.05rem', margin: '0 0 10px 0' }}>
                 🎙️ Luyện Phát Âm: Âm Dài /u:/ vs Âm Ngắn /ʊ/ (Student's Book p. 58 - 2d & 2e)
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px', marginBottom: '16px' }}>
@@ -964,11 +961,11 @@ Best wishes,`
               {/* BÀI TẬP PHÂN LOẠI ÂM /u:/ VS /ʊ/ */}
               <div style={{
                 padding: '16px',
-                background: 'rgba(15, 23, 42, 0.75)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
+                background: '#2f3a46',
+                border: '1px solid #426878',
                 borderRadius: '12px'
               }}>
-                <div style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.95rem', marginBottom: '10px' }}>
+                <div style={{ color: 'var(--text-main)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '10px' }}>
                   Bài Tập 2d & 2e: Phân loại chuẩn xác các từ vựng vào nhóm âm dài /u:/ hay âm ngắn /ʊ/:
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
@@ -987,18 +984,18 @@ Best wishes,`
                     const isLong = item.correct === '/u:/';
                     return (
                       <div key={item.word} style={{
-                        background: '#0f172a',
+                        background: '#2f3a46',
                         padding: '8px 12px',
                         borderRadius: '8px',
-                        border: '1px solid #334155',
+                        border: '1px solid #425060',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between'
                       }}>
-                        <span style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.9rem' }}>{item.word}</span>
+                        <span style={{ color: 'var(--text-main)', fontWeight: 700, fontSize: '0.9rem' }}>{item.word}</span>
                         <span style={{
-                          background: isLong ? 'rgba(56, 189, 248, 0.2)' : 'rgba(236, 72, 153, 0.2)',
-                          color: isLong ? '#38bdf8' : '#f472b6',
+                          background: isLong ? '#2b404c' : '#442e3b',
+                          color: isLong ? '#8abfd1' : '#be185d',
                           padding: '2px 8px',
                           borderRadius: '4px',
                           fontSize: '0.78rem',
@@ -1016,17 +1013,17 @@ Best wishes,`
 
           {/* Exercise: 6B Grammar 3a: Uses of to + infinitive */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#ffffff', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-main)', marginBottom: '8px' }}>
               Bài Tập 2: Bốn Cách Dùng Của "to + infinitive" (Student's Book p. 61 - 3a)
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '16px' }}>
               Điền: <code>to do, to get, to be, to see</code> và ghép đúng quy tắc ngữ pháp:
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px', marginBottom: '16px' }}>
               {unit6Data.studentsBook.unit6B.grammar3a.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '14px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.92rem', marginBottom: '8px' }}>{item.sentence}</div>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '14px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
+                  <div style={{ color: 'var(--text-body)', fontSize: '0.92rem', marginBottom: '8px' }}>{item.sentence}</div>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     {item.options.map(opt => {
                       const isChosen = grammar3aAnswers[item.id] === opt;
@@ -1042,11 +1039,11 @@ Best wishes,`
                           style={{
                             padding: '6px 14px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: grammar3aSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isChosen ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                              : (isChosen ? '#0284c7' : '#1e293b'),
-                            color: 'white',
+                              ? (isCorrect ? '#3a6351' : (isChosen ? '#733e42' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.85rem',
                             cursor: grammar3aSubmitted ? 'default' : 'pointer'
                           }}
@@ -1057,7 +1054,7 @@ Best wishes,`
                     })}
                   </div>
                   {grammar3aSubmitted && (
-                    <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#c084fc' }}>
+                    <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#c3c0e8' }}>
                       📌 <strong>Mục đích sử dụng</strong>: {item.usage} ({item.explanation})
                     </div>
                   )}
@@ -1071,10 +1068,10 @@ Best wishes,`
 
           {/* Exercise: Workbook p. 34 Grammar 1b (Sửa 8 câu sai) */}
           <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#ffffff', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-main)', marginBottom: '8px' }}>
               Bài Tập 3: Sửa Lỗi Sai Ngữ Pháp (Workbook p. 34 - 1b)
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '16px' }}>
               Đọc các câu sai phổ biến và bấm nút xem bản sửa chuẩn mực theo quy tắc Cambridge:
             </p>
 
@@ -1082,15 +1079,15 @@ Best wishes,`
               {unit6Data.workbook.unit6A_wb.grammar1b.map((item, idx) => {
                 const isRevealed = wbG1bAnswers[item.id];
                 return (
-                  <div key={item.id} style={{ background: '#0f172a', padding: '12px 16px', borderRadius: '10px', border: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                  <div key={item.id} style={{ background: '#2f3a46', padding: '12px 16px', borderRadius: '10px', border: '1px solid #2f3a46', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                     <div>
-                      <div style={{ color: '#ef4444', fontSize: '0.9rem', textDecoration: 'line-through' }}>
+                      <div style={{ color: '#d98789', fontSize: '0.9rem', textDecoration: 'line-through' }}>
                         ❌ {item.wrong}
                       </div>
                       {isRevealed && (
-                        <div style={{ color: '#4ade80', fontSize: '0.92rem', fontWeight: 700, marginTop: '4px' }}>
+                        <div style={{ color: '#a3cfb6', fontSize: '0.92rem', fontWeight: 700, marginTop: '4px' }}>
                           ✅ {item.correct}
-                          <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 400, marginLeft: '8px' }}>({item.rule})</span>
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 400, marginLeft: '8px' }}>({item.rule})</span>
                         </div>
                       )}
                     </div>
@@ -1101,9 +1098,9 @@ Best wishes,`
                         addScore(5);
                       }}
                       style={{
-                        background: isRevealed ? '#1e293b' : 'rgba(56, 189, 248, 0.15)',
-                        color: isRevealed ? '#94a3b8' : '#38bdf8',
-                        border: '1px solid rgba(56, 189, 248, 0.3)',
+                        background: isRevealed ? '#2f3a46' : '#2b404c',
+                        color: isRevealed ? 'var(--text-muted)' : '#4c8fa8',
+                        border: '1px solid #426878',
                         borderRadius: '6px',
                         padding: '6px 12px',
                         fontSize: '0.82rem',
@@ -1132,30 +1129,30 @@ Best wishes,`
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6B READING & AUDIO (pp. 60-61)</span>
-                <h2 style={{ fontSize: '1.5rem', color: '#ffffff', margin: '6px 0 0 0' }}>
+                <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main)', margin: '6px 0 0 0' }}>
                   Sharks Saved My Life: Trải Nghiệm Lặn Biển Nghẹt Thở
                 </h2>
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '20px' }}>
-              <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid #334155' }}>
+              <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid #425060' }}>
                 <img
-                  src="/extracted_images/student_book_page_4_1240x1754.jpg"
+                  src="/extracted_images/unit6_p60_shark_dive.jpg"
                   alt="Scuba diver swimming with sharks"
-                  style={{ width: '100%', height: '240px', objectFit: 'cover', objectPosition: 'center 70%' }}
+                  style={{ width: '100%', height: '240px', objectFit: 'cover', objectPosition: 'center center' }}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = FALLBACK_HERO_IMG;
                   }}
                 />
-                <div style={{ padding: '16px', background: '#0f172a', maxHeight: '280px', overflowY: 'auto', fontSize: '0.88rem', color: '#cbd5e1', lineHeight: '1.6' }}>
+                <div style={{ padding: '16px', background: '#2f3a46', maxHeight: '280px', overflowY: 'auto', fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: '1.6' }}>
                   {unit6Data.studentsBook.unit6B.readingArticle.textPart1}
                 </div>
               </div>
 
               <div>
-                <h3 style={{ fontSize: '1.1rem', color: '#38bdf8', marginTop: 0 }}>
+                <h3 style={{ fontSize: '1.1rem', color: '#8abfd1', marginTop: 0 }}>
                   Đoạn Kết: Audio 06.08 (Lắng Nghe Đàn Cá Mập Đã Cứu Caroline Thế Nào)
                 </h3>
                 <AudioTrackCard track={unit6Data.audioTracks.sb_06_08} />
@@ -1163,8 +1160,8 @@ Best wishes,`
                 {/* Comprehension Questions */}
                 <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {unit6Data.studentsBook.unit6B.readingQuestions.map((q, idx) => (
-                    <div key={q.id} style={{ background: '#0f172a', padding: '12px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                      <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.88rem', marginBottom: '6px' }}>
+                    <div key={q.id} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px', border: '1px solid #2f3a46' }}>
+                      <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem', marginBottom: '6px' }}>
                         {idx + 1}. {q.question}
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -1183,11 +1180,11 @@ Best wishes,`
                                 textAlign: 'left',
                                 padding: '6px 10px',
                                 borderRadius: '6px',
-                                border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                                border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                                 background: readingSharksSubmitted
-                                  ? (isCorrect ? 'rgba(34, 197, 94, 0.25)' : (isChosen ? 'rgba(239, 68, 68, 0.25)' : 'transparent'))
-                                  : (isChosen ? 'rgba(56, 189, 248, 0.2)' : '#1e293b'),
-                                color: '#e2e8f0',
+                                  ? (isCorrect ? '#253c34' : (isChosen ? '#3f272a' : 'transparent'))
+                                  : (isChosen ? '#2b404c' : '#2f3a46'),
+                                color: 'var(--text-main)',
                                 fontSize: '0.82rem',
                                 cursor: readingSharksSubmitted ? 'default' : 'pointer'
                               }}
@@ -1198,7 +1195,7 @@ Best wishes,`
                         })}
                       </div>
                       {readingSharksSubmitted && (
-                        <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#4ade80' }}>
+                        <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#a3cfb6' }}>
                           💡 {q.explanation}
                         </div>
                       )}
@@ -1215,8 +1212,8 @@ Best wishes,`
                     }}
                     style={{
                       marginTop: '12px',
-                      background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                      color: 'white',
+                      background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                      color: '#eef4f7',
                       border: 'none',
                       borderRadius: '8px',
                       padding: '10px 18px',
@@ -1233,7 +1230,7 @@ Best wishes,`
                       setReadingSharksSubmitted(false);
                       setReadingSharksAnswers({});
                     }}
-                    style={{ marginTop: '12px', background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                    style={{ marginTop: '12px', background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
                   >
                     Làm Lại
                   </button>
@@ -1245,7 +1242,7 @@ Best wishes,`
           {/* Story 2: Aaron's Skydiving Interview at 6,000 metres (Audio 06.11) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '28px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6B LISTENING (p. 61)</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 16px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 16px 0' }}>
               Aaron's Incredible Story: Rơi Tự Do Dưới Thân Máy Bay Ở 6,000 Mét
             </h2>
 
@@ -1253,8 +1250,8 @@ Best wishes,`
 
             <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
               {unit6Data.studentsBook.unit6B.listeningAaron.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '14px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.9rem', marginBottom: '8px' }}>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '14px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem', marginBottom: '8px' }}>
                     {item.question}
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1273,11 +1270,11 @@ Best wishes,`
                             textAlign: 'left',
                             padding: '8px 12px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: aaronSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.25)' : (isChosen ? 'rgba(239, 68, 68, 0.25)' : 'transparent'))
-                              : (isChosen ? 'rgba(56, 189, 248, 0.2)' : '#1e293b'),
-                            color: '#e2e8f0',
+                              ? (isCorrect ? '#253c34' : (isChosen ? '#3f272a' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.82rem',
                             cursor: aaronSubmitted ? 'default' : 'pointer'
                           }}
@@ -1288,7 +1285,7 @@ Best wishes,`
                     })}
                   </div>
                   {aaronSubmitted && (
-                    <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#4ade80' }}>
+                    <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#a3cfb6' }}>
                       💡 {item.explanation}
                     </div>
                   )}
@@ -1305,8 +1302,8 @@ Best wishes,`
                 }}
                 style={{
                   marginTop: '16px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 18px',
@@ -1323,7 +1320,7 @@ Best wishes,`
                   setAaronSubmitted(false);
                   setAaronAnswers({});
                 }}
-                style={{ marginTop: '16px', background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ marginTop: '16px', background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -1333,18 +1330,18 @@ Best wishes,`
           {/* Story 3: Workbook p. 38 Reading Extension "Ask Eva" */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '28px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>WORKBOOK p. 38 READING EXTENSION</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 12px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 12px 0' }}>
               Chuyên Mục "Ask Eva": Nỗi Lo Bị Mất Việc Của Thợ Tóc Jade
             </h2>
 
-            <div style={{ background: '#0f172a', padding: '16px', borderRadius: '12px', border: '1px solid #1e293b', whiteSpace: 'pre-line', fontSize: '0.88rem', color: '#cbd5e1', lineHeight: '1.6', marginBottom: '16px' }}>
+            <div style={{ background: '#2f3a46', padding: '16px', borderRadius: '12px', border: '1px solid #425060', whiteSpace: 'pre-line', fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: '1.6', marginBottom: '16px' }}>
               {unit6Data.workbook.readingAskEva.story}
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
               {unit6Data.workbook.readingAskEva.questions.map(q => (
-                <div key={q.id} style={{ background: '#0f172a', padding: '12px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.88rem', marginBottom: '6px' }}>{q.question}</div>
+                <div key={q.id} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px', border: '1px solid #2f3a46' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem', marginBottom: '6px' }}>{q.question}</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {q.options.map((opt, oIdx) => {
                       const isChosen = askEvaAnswers[q.id] === oIdx;
@@ -1361,11 +1358,11 @@ Best wishes,`
                             textAlign: 'left',
                             padding: '6px 10px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: askEvaSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.25)' : (isChosen ? 'rgba(239, 68, 68, 0.25)' : 'transparent'))
-                              : (isChosen ? 'rgba(56, 189, 248, 0.2)' : '#1e293b'),
-                            color: '#e2e8f0',
+                              ? (isCorrect ? '#253c34' : (isChosen ? '#3f272a' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.82rem',
                             cursor: askEvaSubmitted ? 'default' : 'pointer'
                           }}
@@ -1376,7 +1373,7 @@ Best wishes,`
                     })}
                   </div>
                   {askEvaSubmitted && (
-                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#4ade80' }}>
+                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#a3cfb6' }}>
                       💡 {q.explanation}
                     </div>
                   )}
@@ -1393,8 +1390,8 @@ Best wishes,`
                 }}
                 style={{
                   marginTop: '14px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 18px',
@@ -1411,7 +1408,7 @@ Best wishes,`
                   setAskEvaSubmitted(false);
                   setAskEvaAnswers({});
                 }}
-                style={{ marginTop: '14px', background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ marginTop: '14px', background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -1421,7 +1418,7 @@ Best wishes,`
           {/* Story 4: Workbook p. 39 Listening Extension (WB Audio 06.05) */}
           <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>WORKBOOK p. 39 LISTENING EXTENSION</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 12px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 12px 0' }}>
               Ba Bạn Học Ôn Thi: Ellie, Maya và Owen (Workbook Audio 06.05)
             </h2>
 
@@ -1429,8 +1426,8 @@ Best wishes,`
 
             <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
               {unit6Data.workbook.listeningFriends.questions.map(q => (
-                <div key={q.id} style={{ background: '#0f172a', padding: '12px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.88rem', marginBottom: '6px' }}>{q.question}</div>
+                <div key={q.id} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px', border: '1px solid #2f3a46' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem', marginBottom: '6px' }}>{q.question}</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {q.options.map((opt, oIdx) => {
                       const isChosen = friendsAnswers[q.id] === oIdx;
@@ -1447,11 +1444,11 @@ Best wishes,`
                             textAlign: 'left',
                             padding: '6px 10px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: friendsSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.25)' : (isChosen ? 'rgba(239, 68, 68, 0.25)' : 'transparent'))
-                              : (isChosen ? 'rgba(56, 189, 248, 0.2)' : '#1e293b'),
-                            color: '#e2e8f0',
+                              ? (isCorrect ? '#253c34' : (isChosen ? '#3f272a' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.82rem',
                             cursor: friendsSubmitted ? 'default' : 'pointer'
                           }}
@@ -1462,7 +1459,7 @@ Best wishes,`
                     })}
                   </div>
                   {friendsSubmitted && (
-                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#4ade80' }}>
+                    <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#a3cfb6' }}>
                       💡 {q.explanation}
                     </div>
                   )}
@@ -1479,8 +1476,8 @@ Best wishes,`
                 }}
                 style={{
                   marginTop: '14px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 18px',
@@ -1497,7 +1494,7 @@ Best wishes,`
                   setFriendsSubmitted(false);
                   setFriendsAnswers({});
                 }}
-                style={{ marginTop: '14px', background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ marginTop: '14px', background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -1516,10 +1513,10 @@ Best wishes,`
           {/* Section: Showing Sympathy (Rachel & Annie) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6C CONVERSATION SKILLS (p. 62)</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 10px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 10px 0' }}>
               Nghệ Thuật Bày Tỏ Cảm Thông (Showing Sympathy)
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '16px' }}>
               Nghe Audio 06.12 (Rachel & Annie - Annie nhận tin sắp bị sa thải) và Audio 06.13 luyện ngữ điệu:
             </p>
 
@@ -1528,30 +1525,30 @@ Best wishes,`
               <AudioTrackCard track={unit6Data.audioTracks.sb_06_13} />
             </div>
 
-            <h3 style={{ fontSize: '1.1rem', color: '#38bdf8', marginBottom: '12px' }}>
+            <h3 style={{ fontSize: '1.1rem', color: '#8abfd1', marginBottom: '12px' }}>
               5 Cụm Từ Bày Tỏ Cảm Thông Chuẩn Cambridge:
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '20px' }}>
               {unit6Data.studentsBook.unit6C.sympathyPhrases.map(p => (
-                <div key={p.id} style={{ background: '#0f172a', padding: '14px', borderRadius: '10px', border: '1px solid #1e293b' }}>
+                <div key={p.id} style={{ background: '#2f3a46', padding: '14px', borderRadius: '10px', border: '1px solid #2f3a46' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ fontWeight: 800, color: '#f8fafc', fontSize: '0.95rem' }}>{p.phrase}</div>
+                    <div style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '0.95rem' }}>{p.phrase}</div>
                     <button
                       onClick={() => handleSpeak(p.phrase)}
-                      style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer' }}
+                      style={{ background: 'none', border: 'none', color: '#8abfd1', cursor: 'pointer' }}
                     >
                       <Volume2 size={16} />
                     </button>
                   </div>
-                  <div style={{ color: '#4ade80', fontSize: '0.85rem', marginTop: '4px' }}>{p.meaning}</div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.75rem', marginTop: '4px' }}>Mức độ: {p.severity}</div>
+                  <div style={{ color: '#a3cfb6', fontSize: '0.85rem', marginTop: '4px' }}>{p.meaning}</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '4px' }}>Mức độ: {p.severity}</div>
                 </div>
               ))}
             </div>
 
             {/* Part 2: Rachel Gives Advice */}
-            <h3 style={{ fontSize: '1.1rem', color: '#ffffff', marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '10px' }}>
               Rachel Khuyên Annie Về Công Việc & Đồng Nghiệp (Audio 06.14):
             </h3>
             <AudioTrackCard track={unit6Data.audioTracks.sb_06_14} />
@@ -1560,18 +1557,18 @@ Best wishes,`
           {/* Section: Useful Language 5d (Dialogue Completion) */}
           <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6C USEFUL LANGUAGE (p. 63 - 5d)</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 10px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 10px 0' }}>
               Hoàn Thành Đoạn Hội Thoại Tư Vấn Việc Làm (9 Chỗ Trống)
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '16px' }}>
               Áp dụng các cấu trúc: <code>What do you think I should do?</code>, <code>I think you should...</code>, <code>I don't think that's a good idea.</code>
             </p>
 
-            <div style={{ background: '#0f172a', padding: '20px', borderRadius: '12px', border: '1px solid #1e293b', marginBottom: '16px' }}>
+            <div style={{ background: '#2f3a46', padding: '20px', borderRadius: '12px', border: '1px solid #2f3a46', marginBottom: '16px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
                 {unit6Data.studentsBook.unit6C.dialogueCompletion.map(item => (
-                  <div key={item.gap} style={{ background: '#1e293b', padding: '12px', borderRadius: '8px' }}>
-                    <div style={{ color: '#cbd5e1', fontSize: '0.88rem', marginBottom: '6px' }}>
+                  <div key={item.gap} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px' }}>
+                    <div style={{ color: 'var(--text-main)', fontSize: '0.88rem', marginBottom: '6px' }}>
                       Vị trí ({item.gap}): <em>{item.prompt}</em>
                     </div>
                     <div style={{ display: 'flex', gap: '6px' }}>
@@ -1589,11 +1586,11 @@ Best wishes,`
                             style={{
                               padding: '6px 12px',
                               borderRadius: '6px',
-                              border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                              border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                               background: dialogueSubmitted
-                                ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isChosen ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                                : (isChosen ? '#0284c7' : '#0f172a'),
-                              color: 'white',
+                                ? (isCorrect ? '#3a6351' : (isChosen ? '#733e42' : 'transparent'))
+                                : (isChosen ? '#8abfd1' : '#2f3a46'),
+                              color: '#eef4f7',
                               fontSize: '0.82rem',
                               cursor: dialogueSubmitted ? 'default' : 'pointer'
                             }}
@@ -1616,8 +1613,8 @@ Best wishes,`
                   addScore(35);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 20px',
@@ -1634,7 +1631,7 @@ Best wishes,`
                   setDialogueSubmitted(false);
                   setDialogueGaps({});
                 }}
-                style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -1648,11 +1645,11 @@ Best wishes,`
               <div style={{
                 marginTop: '16px',
                 padding: '18px',
-                background: 'rgba(15, 23, 42, 0.8)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: '#2f3a46',
+                border: '1px solid #426878',
                 borderRadius: '12px'
               }}>
-                <h4 style={{ color: '#38bdf8', margin: '0 0 12px 0', fontSize: '1.05rem', fontWeight: 800 }}>
+                <h4 style={{ color: '#8abfd1', margin: '0 0 12px 0', fontSize: '1.05rem', fontWeight: 800 }}>
                   Câu Hỏi Hiểu Bài: Rắc Rối Thứ 2 Của Annie (Audio 06.18 - Student's Book p. 63)
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -1693,8 +1690,8 @@ Best wishes,`
                   ].map((item) => {
                     const chosen = leoAnswers[item.id];
                     return (
-                      <div key={item.id} style={{ background: 'rgba(30, 41, 59, 0.7)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                        <div style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>
+                      <div key={item.id} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px', border: '1px solid #3a4654' }}>
+                        <div style={{ color: 'var(--text-main)', fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>
                           {item.q}
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1712,11 +1709,11 @@ Best wishes,`
                                 style={{
                                   padding: '7px 12px',
                                   borderRadius: '6px',
-                                  border: isSel ? '2px solid #38bdf8' : '1px solid #334155',
+                                  border: isSel ? '2px solid #4c8fa8' : '1px solid #425060',
                                   background: leoSubmitted
-                                    ? (isCorr ? 'rgba(34, 197, 94, 0.35)' : (isSel ? 'rgba(239, 68, 68, 0.35)' : '#1e293b'))
-                                    : (isSel ? '#0284c7' : '#1e293b'),
-                                  color: 'white',
+                                    ? (isCorr ? '#253c34' : (isSel ? '#3f272a' : '#2f3a46'))
+                                    : (isSel ? '#2b404c' : '#2f3a46'),
+                                  color: 'var(--text-main)',
                                   textAlign: 'left',
                                   fontSize: '0.84rem',
                                   cursor: leoSubmitted ? 'default' : 'pointer'
@@ -1728,7 +1725,7 @@ Best wishes,`
                           })}
                         </div>
                         {leoSubmitted && (
-                          <div style={{ marginTop: '6px', fontSize: '0.8rem', color: '#94a3b8' }}>
+                          <div style={{ marginTop: '6px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                             💡 {item.explanation}
                           </div>
                         )}
@@ -1745,7 +1742,7 @@ Best wishes,`
                         setLeoSubmitted(true);
                         addScore(25);
                       }}
-                      style={{ background: 'linear-gradient(135deg, #0284c7, #2563eb)', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 18px', fontWeight: 700, cursor: 'pointer' }}
+                      style={{ background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)', color: '#eef4f7', border: 'none', borderRadius: '8px', padding: '9px 18px', fontWeight: 700, cursor: 'pointer' }}
                     >
                       Nộp Bài Audio 06.18 (+25 Điểm)
                     </button>
@@ -1756,7 +1753,7 @@ Best wishes,`
                         setLeoSubmitted(false);
                         setLeoAnswers({});
                       }}
-                      style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                      style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
                     >
                       Làm Lại
                     </button>
@@ -1778,10 +1775,10 @@ Best wishes,`
           {/* Section: 6D Listening: Chloe, Bob and Marisa (Audio 06.19) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6D LISTENING (p. 64 - Audio 06.19)</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 10px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 10px 0' }}>
               Áp Lực Công Việc & Học Tập: Chloe, Bob và Marisa
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '16px' }}>
               Nghe 3 nhân vật tâm sự về các rắc rối trong công việc và thi cử để chuẩn bị ý tưởng viết email tư vấn:
             </p>
             <AudioTrackCard track={unit6Data.audioTracks.sb_06_19} />
@@ -1790,11 +1787,11 @@ Best wishes,`
             <div style={{
               marginTop: '16px',
               padding: '18px',
-              background: 'rgba(15, 23, 42, 0.8)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              background: '#2f3a46',
+              border: '1px solid #426878',
               borderRadius: '12px'
             }}>
-              <h4 style={{ color: '#38bdf8', margin: '0 0 12px 0', fontSize: '1.05rem', fontWeight: 800 }}>
+              <h4 style={{ color: '#8abfd1', margin: '0 0 12px 0', fontSize: '1.05rem', fontWeight: 800 }}>
                 Bài Tập 1b & 1c: Phân Loại Rắc Rối Của Từng Nhân Vật (Student's Book p. 64)
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
@@ -1809,8 +1806,8 @@ Best wishes,`
                   const chosen = cbmAnswers[item.id];
                   const isCorrect = chosen === item.correct;
                   return (
-                    <div key={item.id} style={{ background: 'rgba(30, 41, 59, 0.7)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                      <div style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.88rem', marginBottom: '8px' }}>
+                    <div key={item.id} style={{ background: '#2f3a46', padding: '12px', borderRadius: '8px', border: '1px solid #3a4654' }}>
+                      <div style={{ color: 'var(--text-main)', fontWeight: 700, fontSize: '0.88rem', marginBottom: '8px' }}>
                         {item.statement}
                       </div>
                       <div style={{ display: 'flex', gap: '6px' }}>
@@ -1827,11 +1824,11 @@ Best wishes,`
                               style={{
                                 padding: '5px 12px',
                                 borderRadius: '6px',
-                                border: isSel ? '2px solid #38bdf8' : '1px solid #334155',
+                                border: isSel ? '2px solid #4c8fa8' : '1px solid #425060',
                                 background: cbmSubmitted
-                                  ? (name === item.correct ? 'rgba(34, 197, 94, 0.4)' : (isSel ? 'rgba(239, 68, 68, 0.4)' : '#1e293b'))
-                                  : (isSel ? '#0284c7' : '#1e293b'),
-                                color: 'white',
+                                  ? (name === item.correct ? '#253c34' : (isSel ? '#3f272a' : '#2f3a46'))
+                                  : (isSel ? '#2b404c' : '#2f3a46'),
+                                color: 'var(--text-main)',
                                 fontSize: '0.82rem',
                                 fontWeight: 700,
                                 cursor: cbmSubmitted ? 'default' : 'pointer'
@@ -1843,7 +1840,7 @@ Best wishes,`
                         })}
                       </div>
                       {cbmSubmitted && (
-                        <div style={{ marginTop: '6px', fontSize: '0.78rem', color: isCorrect ? '#4ade80' : '#f87171' }}>
+                        <div style={{ marginTop: '6px', fontSize: '0.78rem', color: isCorrect ? '#a3cfb6' : '#8f4c50' }}>
                           {isCorrect ? `✅ Đúng: ${item.correct}` : `❌ Sai: Đáp án là ${item.correct}`}
                         </div>
                       )}
@@ -1860,7 +1857,7 @@ Best wishes,`
                       setCbmSubmitted(true);
                       addScore(30);
                     }}
-                    style={{ background: 'linear-gradient(135deg, #0284c7, #2563eb)', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 18px', fontWeight: 700, cursor: 'pointer' }}
+                    style={{ background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)', color: '#eef4f7', border: 'none', borderRadius: '8px', padding: '9px 18px', fontWeight: 700, cursor: 'pointer' }}
                   >
                     Nộp Bài 1b & 1c (+30 Điểm)
                   </button>
@@ -1871,7 +1868,7 @@ Best wishes,`
                       setCbmSubmitted(false);
                       setCbmAnswers({});
                     }}
-                    style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                    style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
                   >
                     Làm Lại
                   </button>
@@ -1883,14 +1880,14 @@ Best wishes,`
           {/* Section: 6D Skills for Writing (Theory of Linking & Ordering) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>6D SKILLS FOR WRITING (p. 64-65)</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 10px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 10px 0' }}>
               Quy Tắc Viết Thư / Email Tư Vấn: Từ Nối Trật Tự & Ví Dụ
             </h2>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px', marginBottom: '16px' }}>
-              <div style={{ background: '#0f172a', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #38bdf8' }}>
-                <h4 style={{ color: '#38bdf8', margin: '0 0 8px 0' }}>Sắp xếp trật tự ý (Ordering Ideas)</h4>
-                <div style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.6' }}>
+              <div style={{ background: '#2f3a46', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #4c8fa8' }}>
+                <h4 style={{ color: '#8abfd1', margin: '0 0 8px 0' }}>Sắp xếp trật tự ý (Ordering Ideas)</h4>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-body)', lineHeight: '1.6' }}>
                   • <code>First of all,</code> don't worry about making mistakes.<br />
                   • <code>Secondly,</code> remember that the only way to learn is by speaking.<br />
                   • <code>Next,</code> you should think about extra speaking practice.<br />
@@ -1898,9 +1895,9 @@ Best wishes,`
                 </div>
               </div>
 
-              <div style={{ background: '#0f172a', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #4ade80' }}>
-                <h4 style={{ color: '#4ade80', margin: '0 0 8px 0' }}>Đưa ra ví dụ cụ thể (Giving Examples)</h4>
-                <div style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.6' }}>
+              <div style={{ background: '#2f3a46', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #4c7f65' }}>
+                <h4 style={{ color: '#a3cfb6', margin: '0 0 8px 0' }}>Đưa ra ví dụ cụ thể (Giving Examples)</h4>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-body)', lineHeight: '1.6' }}>
                   • <code>For example,</code> it's a good idea to use only English in class.<br />
                   • Join a conversation group, <code>such as</code> the chat groups in the study centre.<br />
                   • <code>For instance,</code> there are a lot of websites where you can find partners.
@@ -1909,14 +1906,14 @@ Best wishes,`
             </div>
 
             {/* True/False from Sevim & Eliza's Email */}
-            <h3 style={{ fontSize: '1.1rem', color: '#ffffff', marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '10px' }}>
               Đọc Hiểu Email Cô Eliza Gửi Sevim (5 Câu True / False - p. 64)
             </h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
               {unit6Data.studentsBook.unit6D.readingTF.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.88rem' }}>{item.statement}</div>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '10px 14px', borderRadius: '8px', border: '1px solid #2f3a46', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                  <div style={{ color: 'var(--text-body)', fontSize: '0.88rem' }}>{item.statement}</div>
                   <div style={{ display: 'flex', gap: '6px' }}>
                     {[true, false].map(val => {
                       const isChosen = tfAnswers[item.id] === val;
@@ -1932,11 +1929,11 @@ Best wishes,`
                           style={{
                             padding: '4px 12px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: tfSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isChosen ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                              : (isChosen ? '#0284c7' : '#1e293b'),
-                            color: 'white',
+                              ? (isCorrect ? '#3a6351' : (isChosen ? '#733e42' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.8rem',
                             fontWeight: 700,
                             cursor: tfSubmitted ? 'default' : 'pointer'
@@ -1948,7 +1945,7 @@ Best wishes,`
                     })}
                   </div>
                   {tfSubmitted && (
-                    <div style={{ width: '100%', fontSize: '0.78rem', color: '#38bdf8', marginTop: '4px' }}>
+                    <div style={{ width: '100%', fontSize: '0.78rem', color: '#8abfd1', marginTop: '4px' }}>
                       💡 {item.correction}
                     </div>
                   )}
@@ -1964,8 +1961,8 @@ Best wishes,`
                   addScore(25);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '8px 16px',
@@ -1982,7 +1979,7 @@ Best wishes,`
                   setTfSubmitted(false);
                   setTfAnswers({});
                 }}
-                style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '6px 14px', cursor: 'pointer' }}
+                style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '6px 14px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>
@@ -1992,12 +1989,12 @@ Best wishes,`
           {/* Section: AI Writing Grader (Write an Email Giving Advice) */}
           <div className="glass-panel" style={{ padding: '24px', marginBottom: '24px', borderRadius: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-              <Sparkles size={22} color="#38bdf8" />
-              <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: 0 }}>
+              <Sparkles size={22} color="#8abfd1" />
+              <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: 0 }}>
                 Thực Hành Viết Email Tư Vấn & Chấm Điểm AI (Student's Book p. 65 - 4b)
               </h2>
             </div>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '16px' }}>
               Viết một email gửi cho Sevim (hoặc bạn Kento - Workbook p. 37) để khuyên bạn ấy cải thiện kỹ năng tiếng Anh. Bắt buộc vận dụng các từ nối <code>First of all</code>, <code>Secondly</code>, <code>Finally</code> và đưa ra ví dụ bằng <code>for example</code>, <code>such as</code>.
             </p>
 
@@ -2007,11 +2004,11 @@ Best wishes,`
               rows={12}
               style={{
                 width: '100%',
-                background: '#0f172a',
-                border: '1px solid #334155',
+                background: '#2f3a46',
+                border: '1px solid #425060',
                 borderRadius: '12px',
                 padding: '16px',
-                color: '#f8fafc',
+                color: 'var(--text-main)',
                 fontSize: '0.95rem',
                 lineHeight: '1.6',
                 fontFamily: 'inherit',
@@ -2025,8 +2022,8 @@ Best wishes,`
                 disabled={isGradingEmail}
                 onClick={handleGradeEmail}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #6366f1 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '10px',
                   padding: '12px 24px',
@@ -2045,19 +2042,19 @@ Best wishes,`
 
             {/* AI Grading Report */}
             {emailGraderResult && (
-              <div style={{ marginTop: '20px', background: '#0f172a', border: '1px solid #38bdf8', borderRadius: '12px', padding: '18px' }}>
+              <div style={{ marginTop: '20px', background: '#2f3a46', border: '1px solid #4c8fa8', borderRadius: '12px', padding: '18px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#38bdf8' }}>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#8abfd1' }}>
                     Kết Quả Đánh Giá Bài Viết Email
                   </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#4ade80' }}>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#a3cfb6' }}>
                     {emailGraderResult.score} / 100 ({emailGraderResult.cefr})
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {emailGraderResult.feedback.map((fb, idx) => (
-                    <div key={idx} style={{ fontSize: '0.88rem', color: '#cbd5e1' }}>{fb}</div>
+                    <div key={idx} style={{ fontSize: '0.88rem', color: 'var(--text-body)' }}>{fb}</div>
                   ))}
                 </div>
               </div>
@@ -2067,14 +2064,14 @@ Best wishes,`
           {/* Section: Unit 6 Review & Extension Student's Book p. 66 */}
           <div className="glass-panel" style={{ padding: '24px', borderRadius: '16px' }}>
             <span className="badge-tag badge-b1" style={{ fontSize: '0.75rem' }}>STUDENT'S BOOK p. 66 REVIEW</span>
-            <h2 style={{ fontSize: '1.4rem', color: '#ffffff', margin: '6px 0 12px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', margin: '6px 0 12px 0' }}>
               Ôn Tập Tổng Hợp Unit 6 (Grammar, Vocabulary & Wordpower)
             </h2>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px', marginBottom: '16px' }}>
               {unit6Data.studentsBook.reviewAndExtension.grammar1a.map(item => (
-                <div key={item.id} style={{ background: '#0f172a', padding: '12px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.88rem', marginBottom: '8px' }}>{item.prompt}</div>
+                <div key={item.id} style={{ background: '#2f3a46', padding: '12px 14px', borderRadius: '8px', border: '1px solid #2f3a46' }}>
+                  <div style={{ color: 'var(--text-body)', fontSize: '0.88rem', marginBottom: '8px' }}>{item.prompt}</div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     {['should', 'shouldn\'t'].map(ans => {
                       const isChosen = reviewGrammar[item.id] === ans;
@@ -2090,11 +2087,11 @@ Best wishes,`
                           style={{
                             padding: '6px 14px',
                             borderRadius: '6px',
-                            border: isChosen ? '2px solid #38bdf8' : '1px solid #334155',
+                            border: isChosen ? '2px solid #4c8fa8' : '1px solid #425060',
                             background: reviewGrammarSubmitted
-                              ? (isCorrect ? 'rgba(34, 197, 94, 0.3)' : (isChosen ? 'rgba(239, 68, 68, 0.3)' : 'transparent'))
-                              : (isChosen ? '#0284c7' : '#1e293b'),
-                            color: 'white',
+                              ? (isCorrect ? '#3a6351' : (isChosen ? '#733e42' : 'transparent'))
+                              : (isChosen ? '#2b404c' : '#2f3a46'),
+                            color: 'var(--text-main)',
                             fontSize: '0.82rem',
                             fontWeight: 700,
                             cursor: reviewGrammarSubmitted ? 'default' : 'pointer'
@@ -2117,8 +2114,8 @@ Best wishes,`
                   addScore(30);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                  color: 'white',
+                  background: 'linear-gradient(135deg, #3c7d94 0%, #2d5f73 100%)',
+                  color: '#eef4f7',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 20px',
@@ -2135,7 +2132,7 @@ Best wishes,`
                   setReviewGrammarSubmitted(false);
                   setReviewGrammar({});
                 }}
-                style={{ background: '#334155', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
+                style={{ background: '#33404e', color: '#425060', border: '1px solid #425060', borderRadius: '8px', padding: '8px 16px', cursor: 'pointer' }}
               >
                 Làm Lại
               </button>

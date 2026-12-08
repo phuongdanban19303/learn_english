@@ -1,5 +1,7 @@
 
 # 📜 QUY TẮC PHÁT TRIỂN DỰ ÁN (PROJECT DEVELOPMENT RULES)
+> **Liên kết Governance**: Dự án áp dụng khung AI-Driven SDLC tại [`AGENTS.md`](./AGENTS.md) (`Spec-First` trong `docs/03-Specs/`, `Plan` trong `docs/04-Development/`, `TDD` trong `tests/`, và 3 Checkpoints Người–AI). File `PROJECT_RULES.md` này quy định các tiêu chuẩn bắt buộc về **học liệu Empower B1, Audio/TTS, hình ảnh và UI/UX**.
+
 **Dự án**: Adult English Arena / Ứng Dụng Học Tiếng Anh Toàn Diện B1 (Empower B1)  
 **Tài liệu tham chiếu chuẩn (BẮT BUỘC)**:  
 - **Unit 5**:
